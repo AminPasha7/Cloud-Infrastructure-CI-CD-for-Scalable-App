@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: "3000"
+      CORS_ALLOWLIST: "http://localhost:3000"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX: "100"
+      OTEL_ENABLED: "false"
+    ports:
+      - "3000:3000"
+    profiles: ["dev", "prod"]

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.env
+sbom.spdx.json
+.pnpm-store/
+.DS_Store
